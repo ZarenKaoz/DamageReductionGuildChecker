@@ -7,6 +7,7 @@ const CHANNEL_ID = process.env.DISCORD_CHANNEL_ID;
 const SERVICE_ACCOUNT = process.env.FIREBASE_SERVICE_ACCOUNT;
 // Firestore's free tier allows ~20,000 writes/day, so cap each run.
 const MAX_PER_RUN = Number(process.env.MAX_PER_RUN || 10000);
+console.log('Channel ID length:', CHANNEL_ID && CHANNEL_ID.length);
 
 if (!TOKEN || !CHANNEL_ID || !SERVICE_ACCOUNT) {
   console.error('Missing one of: DISCORD_BOT_TOKEN, DISCORD_CHANNEL_ID, FIREBASE_SERVICE_ACCOUNT');
