@@ -56,6 +56,12 @@ async function main() {
   );
   console.log(`Found ${channels.length} channels to sync`);
 
+  // Channel names, so the website can show #names instead of IDs.
+  await db.collection('guildSync').doc('channels').set({
+    channels: Object.fromEntries(channels.map((c) => [c.id, c.name])),
+    updatedAt: Date.now(),
+  });
+
   const state = (await stateRef.get()).data() || {};
   const cursors = state.cursors || {};
   let total = 0;
