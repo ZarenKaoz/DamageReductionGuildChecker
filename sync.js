@@ -88,8 +88,23 @@ async function main() {
   console.log(`Done. ${total} new messages this run.`);
 }
 
-main().catch((err) => {
+main().catch(async (err) => {
   console.error(err);
+  if (String(err.message).includes('10003')) {
+    try {
+      const guilds = await discord('/users/@me/guilds');
+      console.log('Servers the bot is in:', guilds.length);
+      for (const g of guilds) {
+        console.log(`Server: ${g.name} (${g.id})`);
+        const chans = await discord(`/guilds/${g.id}/channels`);
+        for (const c of chans.filter((c) => c.type === 0)) {
+          console.log(`  #${c.name}  ${c.id}`);
+        }
+      }
+    } catch (e) {
+      console.log('Could not list servers:', e.message);
+    }
+  }
   process.exit(1);
 });
 
