@@ -2,7 +2,7 @@ name: Sync Discord messages
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -22,4 +22,6 @@ jobs:
       - run: node sync.js
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_ADMIN_IDS: ${{ secrets.DISCORD_ADMIN_IDS }}
+          DISCORD_ADMIN_ROLE_IDS: ${{ secrets.DISCORD_ADMIN_ROLE_IDS }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
